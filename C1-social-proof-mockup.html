@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-1 소셜 프루프 시안</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 16px;
+  }
+  .page-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .compare-wrap {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .label.asis { background: #e0e0e0; color: #666; }
+  .label.b { background: #1a1a1a; color: #fff; }
+  .phone {
+    width: 320px;
+    background: #fff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.14);
+  }
+  .status-bar {
+    height: 36px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .nav-bar {
+    height: 44px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .nav-icons { display: flex; gap: 14px; align-items: center; }
+  .cart-badge { position: relative; display: inline-flex; }
+  .cart-badge span {
+    position: absolute; top: -6px; right: -6px;
+    background: #ff5722; color: #fff;
+    font-size: 9px; font-weight: 700;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-img {
+    width: 100%; height: 200px;
+    background: linear-gradient(135deg, #d8d8d8 0%, #c4c4c4 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #aaa; font-size: 11px;
+  }
+  .thumb-row {
+    display: flex; gap: 5px;
+    padding: 8px 12px; overflow: hidden;
+  }
+  .thumb {
+    width: 36px; height: 36px;
+    background: #e8e8e8; border-radius: 4px; flex-shrink: 0;
+  }
+  .thumb.active { border: 2px solid #1a1a1a; }
+  .content { padding: 0 16px; }
+  .brand-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 6px;
+  }
+  .brand-left { display: flex; align-items: center; gap: 6px; }
+  .brand-logo {
+    width: 20px; height: 20px;
+    background: #e0e0e0; border-radius: 50%;
+    font-size: 7px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #666;
+  }
+  .brand-name { font-size: 12px; font-weight: 600; color: #222; }
+  .brand-sub { font-size: 10px; color: #999; }
+  .brand-jjim {
+    font-size: 10px; color: #666;
+    border: 1px solid #ddd; border-radius: 14px;
+    padding: 3px 8px;
+  }
+  .product-name {
+    font-size: 13px; font-weight: 500;
+    color: #1a1a1a; line-height: 1.5;
+    padding-bottom: 8px;
+  }
+  .review-row {
+    display: flex; align-items: center; gap: 4px;
+    padding-bottom: 10px; cursor: pointer;
+  }
+  .stars { color: #FF8C00; font-size: 12px; letter-spacing: -1px; }
+  .review-score { font-size: 12px; font-weight: 700; color: #222; }
+  .review-count { font-size: 11px; color: #999; text-decoration: underline; }
+  .price-box {
+    background: #fafafa; border: 1px solid #f0f0f0;
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .price-original { font-size: 11px; color: #bbb; text-decoration: line-through; }
+  .price-main-row { display: flex; align-items: center; gap: 6px; }
+  .price-percent { font-size: 15px; font-weight: 700; color: #ff5722; }
+  .price-main { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+  .price-badge {
+    font-size: 9px; background: #fff0eb; color: #ff5722;
+    border-radius: 3px; padding: 2px 5px; font-weight: 600;
+  }
+  .price-instant { font-size: 11px; color: #ff5722; margin-top: 2px; }
+  .info-rows { display: flex; flex-direction: column; }
+  .info-row {
+    display: flex; padding: 7px 0;
+    border-bottom: 1px solid #f5f5f5; font-size: 11px;
+  }
+  .info-label { color: #999; width: 72px; flex-shrink: 0; }
+  .info-value { color: #333; font-weight: 500; }
+  .info-value.highlight { color: #ff5722; font-weight: 600; }
+  .bottom-cta {
+    background: #fff;
+    padding: 10px 16px 16px;
+    display: flex; gap: 8px;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 8px;
+  }
+  .btn-icon {
+    width: 40px; height: 40px;
+    border: 1px solid #ddd; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px;
+  }
+  .btn-buy {
+    flex: 1; height: 40px;
+    background: #1a1a1a; color: #fff;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .diff-highlight {
+    background: #fffbe6;
+    border: 1.5px dashed #FFB800;
+    border-radius: 6px;
+    padding: 6px 8px 2px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .diff-tag {
+    position: absolute; top: -8px; left: 8px;
+    background: #FFB800; color: #fff;
+    font-size: 9px; font-weight: 700;
+    padding: 1px 6px; border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+  @media (max-width: 720px) {
+    .compare-wrap { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">B-1 실험 시안 — 소셜 프루프 (리뷰 상단 노출)</div>
+
+<div class="compare-wrap">
+
+  <!-- AS-IS -->
+  <div class="phone-col">
+    <div class="label asis">A — AS-IS</div>
+    <div class="phone">
+      <div class="status-bar"><span>10:32</span><span>● 5G 70%</span></div>
+      <div class="nav-bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        <div class="nav-icons">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="cart-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+            <span>9</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-img">상품 이미지</div>
+      <div class="thumb-row">
+        <div class="thumb"></div><div class="thumb"></div><div class="thumb"></div>
+        <div class="thumb active"></div><div class="thumb"></div><div class="thumb"></div>
+      </div>
+      <div class="content">
+        <div class="brand-row">
+          <div class="brand-left">
+            <div class="brand-logo">H</div>
+            <span class="brand-name">헌터</span>
+            <span class="brand-sub">브랜드홈 ›</span>
+          </div>
+          <div class="brand-jjim">♡ 브랜드 찜</div>
+        </div>
+        <div class="product-name">[MEN] 오리지날 라이트웨이트<br>레인코트 - 블랙</div>
+        <div class="price-box">
+          <div class="price-original">299,000원</div>
+          <div class="price-main-row">
+            <span class="price-percent">7%</span>
+            <span class="price-main">278,070원</span>
+            <span class="price-badge">나의 할인가</span>
+          </div>
+          <div class="price-instant">20,930원 즉시할인</div>
+        </div>
+        <div class="info-rows">
+          <div class="info-row"><span class="info-label">적립금</span><span class="info-value highlight">최대 1,556원</span></div>
+          <div class="info-row"><span class="info-label">무이자 할부</span><span class="info-value">2~6개월 ›</span></div>
+          <div class="info-row"><span class="info-label">배송정보</span><span class="info-value highlight">4/23일 이내 발송</span></div>
+          <div class="info-row"><span class="info-label">배송비</span><span class="info-value">무료배송</span></div>
+        </div>
+      </div>
+      <div class="bottom-cta">
+        <div class="btn-icon">♡</div>
+        <div class="btn-icon">⬆</div>
+        <div class="btn-buy">구매하기</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B안 -->
+  <div class="phone-col">
+    <div class="label b">B — 실험안</div>
+    <div class="phone">
+      <div class="status-bar"><span>10:32</span><span>● 5G 70%</span></div>
+      <div class="nav-bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        <div class="nav-icons">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="cart-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+            <span>9</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-img">상품 이미지</div>
+      <div class="thumb-row">
+        <div class="thumb"></div><div class="thumb"></div><div class="thumb"></div>
+        <div class="thumb active"></div><div class="thumb"></div><div class="thumb"></div>
+      </div>
+      <div class="content">
+        <div class="brand-row">
+          <div class="brand-left">
+            <div class="brand-logo">H</div>
+            <span class="brand-name">헌터</span>
+            <span class="brand-sub">브랜드홈 ›</span>
+          </div>
+          <div class="brand-jjim">♡ 브랜드 찜</div>
+        </div>
+        <div class="product-name">[MEN] 오리지날 라이트웨이트<br>레인코트 - 블랙</div>
+        <div class="diff-highlight">
+          <div class="diff-tag">추가</div>
+          <div class="review-row">
+            <span class="stars">★★★★★</span>
+            <span class="review-score">4.9</span>
+            <span class="review-count">리뷰 152개 ›</span>
+          </div>
+        </div>
+        <div class="price-box">
+          <div class="price-original">299,000원</div>
+          <div class="price-main-row">
+            <span class="price-percent">7%</span>
+            <span class="price-main">278,070원</span>
+            <span class="price-badge">나의 할인가</span>
+          </div>
+          <div class="price-instant">20,930원 즉시할인</div>
+        </div>
+        <div class="info-rows">
+          <div class="info-row"><span class="info-label">적립금</span><span class="info-value highlight">최대 1,556원</span></div>
+          <div class="info-row"><span class="info-label">무이자 할부</span><span class="info-value">2~6개월 ›</span></div>
+          <div class="info-row"><span class="info-label">배송정보</span><span class="info-value highlight">4/23일 이내 발송</span></div>
+          <div class="info-row"><span class="info-label">배송비</span><span class="info-value">무료배송</span></div>
+        </div>
+      </div>
+      <div class="bottom-cta">
+        <div class="btn-icon">♡</div>
+        <div class="btn-icon">⬆</div>
+        <div class="btn-buy">구매하기</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
